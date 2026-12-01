@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>寵物入住前同意書產生器 - 快樂毛孩安親家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff7eb3;
+      --primary-dark: #e84393;
+      --secondary: #ff6b9d;
+      --bg: #fff5f9;
+      --card-bg: #ffffff;
+      --text-main: #4a2c40;
+      --text-muted: #8c6b7e;
+      --border: #ffd6e7;
+      --shadow: 0 8px 24px rgba(232, 67, 147, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3f0 0%, #ffd6eb 50%, #f6e5ff 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #ffb8d9;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fffafc;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.2);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .output-area {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .btn-copy {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #fff0f6;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🏡 寵物入住前同意書產生器</h1>
+      <p class="subtitle">填寫入住日期與毛孩照護資訊，一鍵產生可複製的入住同意書</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="ownerName">飼主姓名</label>
+        <input type="text" id="ownerName" placeholder="例如：王小明">
+      </div>
+
+      <div class="form-group">
+        <label for="ownerPhone">緊急聯絡電話</label>
+        <input type="text" id="ownerPhone" placeholder="例如：0912-345-678">
+      </div>
+
+      <div class="form-group">
+        <label for="petName">毛孩名字與品種</label>
+        <input type="text" id="petName" placeholder="例如：麻糬（布偶貓）">
+      </div>
+
+      <div class="form-group">
+        <label for="stayType">入住方案</label>
+        <select id="stayType">
+          <option value="安親日托">☀️ 安親日托</option>
+          <option value="一般住宿">🛏️ 一般住宿</option>
+          <option value="一般住宿 + 附設洗澡美容">🛏️🛁 一般住宿 + 附設洗澡美容</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="checkinDate">入住日期</label>
+        <input type="date" id="checkinDate">
+      </div>
+
+      <div class="form-group">
+        <label for="petNotes">飲食習慣／用藥與注意事項</label>
+        <input type="text" id="petNotes" placeholder="例如：早晚各一餐乾糧、怕打雷（無則填無）">
+      </div>
+
+      <button class="btn-primary" onclick="generateCheckin()">產生入住同意書 ✨</button>
+
+      <div class="output-area" id="outputArea">
+        <label for="consentText">產生的入住同意書內容（可直接複製）：</label>
+        <textarea id="consentText" rows="11" readonly></textarea>
+        <button class="btn-copy" onclick="copyText()">📋 複製文字</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateCheckin() {
+      const owner = document.getElementById('ownerName').value.trim() || '（未填寫）';
+      const phone = document.getElementById('ownerPhone').value.trim() || '（未填寫）';
+      const pet = document.getElementById('petName').value.trim() || '（未填寫）';
+      const stayType = document.getElementById('stayType').value;
+      const checkinDate = document.getElementById('checkinDate').value || '（未選擇）';
+      const notes = document.getElementById('petNotes').value.trim() || '無';
+
+      const text = `【快樂毛孩安親家 - 寵物入住／安親前同意書】
+入住日期：${checkinDate}
+入住方案：${stayType}
+飼主姓名：${owner}
+緊急聯絡電話：${phone}
+毛孩資料：${pet}
+飲食／用藥與注意事項：${notes}
+
+本人確認毛孩已完成基礎疫苗與驅蟲，且健康狀況良好。入住期間同意由「快樂毛孩安親家」依約定照顧毛孩；若發生緊急身體不適，同意店家立即聯繫本人並優先送往合作獸醫院治療。`;
+
+      document.getElementById('consentText').value = text;
+      document.getElementById('outputArea').style.display = 'block';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('consentText');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        alert('已經複製到剪貼簿囉！');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安親與住宿價格試算器 - 快樂毛孩安親家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff7eb3;
+      --primary-dark: #e84393;
+      --secondary: #ff6b9d;
+      --bg: #fff5f9;
+      --card-bg: #ffffff;
+      --text-main: #4a2c40;
+      --text-muted: #8c6b7e;
+      --border: #ffd6e7;
+      --shadow: 0 8px 24px rgba(232, 67, 147, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3f0 0%, #ffd6eb 50%, #f6e5ff 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #ffb8d9;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fffafc;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.2);
+    }
+
+    .btn-calc {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-calc:hover {
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background-color: #fff0f6;
+      border: 2px dashed #ffb8d9;
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .result-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+
+    .result-detail {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🛏️ 安親與住宿價格試算器</h1>
+      <p class="subtitle">依寵物體型與天數／時數，快速試算安親日托與一般住宿費用</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="petSize">寵物體型</label>
+        <select id="petSize">
+          <option value="cat">🐱 貓咪（不分體型）</option>
+          <option value="small">🐶 小型犬（10 公斤以下）</option>
+          <option value="medium">🐕 中型犬（10～20 公斤）</option>
+          <option value="large">🐕‍🦺 大型犬（20 公斤以上）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="stayPlan">服務方案</label>
+        <select id="stayPlan" onchange="updateUnitLabel()">
+          <option value="daycare">☀️ 安親日托（以小時計算）</option>
+          <option value="boarding">🛏️ 一般住宿（以晚數計算）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="duration" id="durationLabel">安親時數（小時）</label>
+        <input type="number" id="duration" min="1" max="30" step="1" value="4" placeholder="請輸入數字">
+      </div>
+
+      <button class="btn-calc" onclick="calculateStay()">開始試算 ✨</button>
+
+      <div class="result-box" id="resultBox">
+        <div>預估費用為</div>
+        <div class="result-price" id="totalPrice">NT$ 0</div>
+        <div class="result-detail" id="priceDetail"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const rates = {
+      cat:    { daycare: 120, boarding: 700, label: '貓咪' },
+      small:  { daycare: 100, boarding: 650, label: '小型犬' },
+      medium: { daycare: 150, boarding: 850, label: '中型犬' },
+      large:  { daycare: 200, boarding: 1100, label: '大型犬' }
+    };
+
+    function updateUnitLabel() {
+      const plan = document.getElementById('stayPlan').value;
+      const label = document.getElementById('durationLabel');
+      const input = document.getElementById('duration');
+      if (plan === 'daycare') {
+        label.textContent = '安親時數（小時）';
+        input.value = 4;
+      } else {
+        label.textContent = '住宿晚數（晚）';
+        input.value = 1;
+      }
+    }
+
+    function calculateStay() {
+      const size = document.getElementById('petSize').value;
+      const plan = document.getElementById('stayPlan').value;
+      const duration = parseInt(document.getElementById('duration').value, 10) || 0;
+
+      if (duration <= 0) {
+        alert('請輸入大於 0 的數字喔！');
+        return;
+      }
+
+      const unitPrice = rates[size][plan];
+      const total = unitPrice * duration;
+      const unitName = plan === 'daycare' ? '小時' : '晚';
+      const planName = plan === 'daycare' ? '安親日托' : '一般住宿';
+
+      document.getElementById('totalPrice').textContent = `NT$ ${total.toLocaleString()}`;
+      document.getElementById('priceDetail').textContent =
+        `${rates[size].label}・${planName}：每${unitName} ${unitPrice} 元 × ${duration} ${unitName}`;
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

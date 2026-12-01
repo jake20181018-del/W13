@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>洗剪吹價格試算器 - 快樂毛孩安親家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff7eb3;
+      --primary-dark: #e84393;
+      --secondary: #ff6b9d;
+      --bg: #fff5f9;
+      --card-bg: #ffffff;
+      --text-main: #4a2c40;
+      --text-muted: #8c6b7e;
+      --border: #ffd6e7;
+      --shadow: 0 8px 24px rgba(232, 67, 147, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3f0 0%, #ffd6eb 50%, #f6e5ff 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #ffb8d9;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fffafc;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.2);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-dark);
+    }
+
+    .btn-calc {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-calc:hover {
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      background-color: #fff0f6;
+      border: 2px dashed #ffb8d9;
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .result-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+
+    .result-detail {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>🛁 洗剪吹價格試算器</h1>
+      <p class="subtitle">輸入毛孩體重與需要的服務，馬上算出預估價格</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="petType">毛孩種類</label>
+        <select id="petType">
+          <option value="dog">🐶 狗狗</option>
+          <option value="cat">🐱 貓咪</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="weight">毛孩體重（公斤）</label>
+        <input type="number" id="weight" min="1" max="60" step="0.5" value="5" placeholder="例如：5">
+      </div>
+
+      <div class="form-group">
+        <label for="service">基礎項目</label>
+        <select id="service">
+          <option value="bath">基礎洗澡（含剪指甲、清耳朵）</option>
+          <option value="groom">精緻洗剪吹（含造型修剪）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>加購項目（可複選）</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="spa" value="300"> 🫧 牛奶泡泡浴 SPA（+300 元）
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="detangle" value="200"> 🪮 廢毛／打結護理（+200 元）
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="teeth" value="150"> 🪥 溫和潔牙護理（+150 元）
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-calc" onclick="calculatePrice()">開始試算 ✨</button>
+
+      <div class="result-box" id="resultBox">
+        <div>預估費用為</div>
+        <div class="result-price" id="totalPrice">NT$ 0</div>
+        <div class="result-detail" id="priceDetail"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function calculatePrice() {
+      const petType = document.getElementById('petType').value;
+      const weight = parseFloat(document.getElementById('weight').value) || 0;
+      const service = document.getElementById('service').value;
+
+      if (weight <= 0) {
+        alert('請輸入大於 0 的體重喔！');
+        return;
+      }
+
+      // 基礎價格計算
+      let base = petType === 'cat' ? 700 : 500;
+      if (service === 'groom') {
+        base += 400;
+      }
+
+      // 依體重加價（超過 5 公斤每公斤 +50 元）
+      let weightFee = 0;
+      if (weight > 5) {
+        weightFee = Math.ceil(weight - 5) * 50;
+      }
+
+      // 加購項目
+      let extra = 0;
+      if (document.getElementById('spa').checked) extra += 300;
+      if (document.getElementById('detangle').checked) extra += 200;
+      if (document.getElementById('teeth').checked) extra += 150;
+
+      const total = base + weightFee + extra;
+
+      document.getElementById('totalPrice').textContent = `NT$ ${total.toLocaleString()}`;
+      document.getElementById('priceDetail').textContent =
+        `基礎項目 ${base} 元 + 體重加價 ${weightFee} 元 + 加購 ${extra} 元（實際價格以現場毛況為準）`;
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

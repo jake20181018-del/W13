@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美容前同意書產生器 - 快樂毛孩安親家</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff7eb3;
+      --primary-dark: #e84393;
+      --secondary: #ff6b9d;
+      --bg: #fff5f9;
+      --card-bg: #ffffff;
+      --text-main: #4a2c40;
+      --text-muted: #8c6b7e;
+      --border: #ffd6e7;
+      --shadow: 0 8px 24px rgba(232, 67, 147, 0.1);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3f0 0%, #ffd6eb 50%, #f6e5ff 100%);
+      padding: 32px 0 28px;
+      border-bottom: 2px dashed #ffb8d9;
+      margin-bottom: 32px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #fffafc;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 126, 179, 0.2);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .output-area {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .btn-copy {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #fff0f6;
+      color: var(--primary-dark);
+      border: 1px solid #ffb8d9;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--primary-dark);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">← 回首頁</a>
+      <h1>📝 美容前同意書產生器</h1>
+      <p class="subtitle">填寫飼主與毛孩資料，一鍵產生可複製的同意書文字</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="form-group">
+        <label for="ownerName">飼主姓名</label>
+        <input type="text" id="ownerName" placeholder="例如：王小明">
+      </div>
+
+      <div class="form-group">
+        <label for="ownerPhone">聯絡電話</label>
+        <input type="text" id="ownerPhone" placeholder="例如：0912-345-678">
+      </div>
+
+      <div class="form-group">
+        <label for="petName">毛孩名字與品種</label>
+        <input type="text" id="petName" placeholder="例如：奶茶（貴賓犬）">
+      </div>
+
+      <div class="form-group">
+        <label for="petNotes">特別注意事項（過敏、個性、舊傷等）</label>
+        <input type="text" id="petNotes" placeholder="例如：怕吹風機聲音、左後腳曾受傷（無則填無）">
+      </div>
+
+      <button class="btn-primary" onclick="generateConsent()">產生同意書文字 ✨</button>
+
+      <div class="output-area" id="outputArea">
+        <label for="consentText">產生的同意書內容（可直接複製）：</label>
+        <textarea id="consentText" rows="10" readonly></textarea>
+        <button class="btn-copy" onclick="copyText()">📋 複製文字</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function generateConsent() {
+      const owner = document.getElementById('ownerName').value.trim() || '（未填寫）';
+      const phone = document.getElementById('ownerPhone').value.trim() || '（未填寫）';
+      const pet = document.getElementById('petName').value.trim() || '（未填寫）';
+      const notes = document.getElementById('petNotes').value.trim() || '無';
+      const today = new Date().toLocaleDateString('zh-TW');
+
+      const text = `【快樂毛孩安親家 - 美容／洗澡服務前同意書】
+日期：${today}
+飼主姓名：${owner}
+聯絡電話：${phone}
+毛孩資料：${pet}
+特別注意事項：${notes}
+
+本人已確認以上毛孩健康狀況屬實，並同意由「快樂毛孩安親家」進行本次洗澡／美容服務。若服務過程中毛孩出現突發不適，同意店家優先聯繫本人並視情況協助送醫處理。`;
+
+      document.getElementById('consentText').value = text;
+      document.getElementById('outputArea').style.display = 'block';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('consentText');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        alert('已經複製到剪貼簿囉！');
+      });
+    }
+  </script>
+</body>
+</html>
