@@ -295,6 +295,204 @@
         font-size: 1.4rem;
       }
     }
+
+    /* 飼主好評區 */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-stars {
+      color: #ffb400;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .review-author {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    /* 常見問題 FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(232, 67, 147, 0.06);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 16px 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s;
+    }
+
+    .faq-item summary:hover {
+      background-color: #fff9fc;
+    }
+
+    .faq-item summary::after {
+      content: "＋";
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: "－";
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+
+    /* 線上預約與 LINE 按鈕 */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 48px;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #06c755;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-line:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: #fffafd;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-dark);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(232, 67, 147, 0.28);
+      transition: transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    .booking-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #22543d;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
@@ -350,6 +548,7 @@
         <a href="food.html" class="tool-btn">🚫 貓狗禁食查詢表</a>
         <a href="consent.html" class="tool-btn">📝 美容前同意書產生器</a>
         <a href="checkin.html" class="tool-btn">🏡 寵物入住前同意書產生器</a>
+        <a href="member.html" class="tool-btn">🐾 會員專區</a>
       </div>
     </section>
 
@@ -394,11 +593,128 @@
         </div>
       </div>
     </section>
+
+    <!-- 4. 飼主好評 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">飼主好評推薦</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">「第一次送柴柴來住宿原本很緊張，結果每天都會收到保母傳來的散步跟吃飯照片，回家毛還香香的，超放心！」</p>
+          </div>
+          <div class="review-author">🐶 豆豆媽（柴犬 · 3 晚住宿）</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">「貓咪房間很安靜不會跟狗狗混在一起，環境乾淨沒有異味，老闆娘對膽小貓超有耐心，下次出國一定再來。」</p>
+          </div>
+          <div class="review-author">🐱 咪醬拔（美短 · 5 晚住宿）</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">「平常上班偶爾會帶貴賓來安親順便洗澡，接回來的時候精神很好、毛修得圓滾滾的，價格也很透明。」</p>
+          </div>
+          <div class="review-author">🐩 球球媽（紅貴賓 · 安親＋美容）</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 常見問題 FAQ -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">常見問題（FAQ）</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>毛孩入住前需要打疫苗或驅蟲嗎？</summary>
+          <div class="faq-answer">為了保護所有毛孩的健康，入住前需完成年度預防針施打（狗：十合一或八合一＋狂犬病；貓：三合一）及體內外驅蟲，報到時請攜帶疫苗手冊或拍照確認。</div>
+        </details>
+        <details class="faq-item">
+          <summary>住宿需要自己帶飼料或用品嗎？</summary>
+          <div class="faq-answer">建議攜帶毛孩平時習慣吃的飼料（避免換食腸胃不適），以及帶有熟悉氣味的小毯子或玩具，能幫助毛孩更快適應環境。碗盤、睡墊與尿布墊我們都會提供。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如果毛孩比較挑食、膽小或需要餵藥怎麼辦？</summary>
+          <div class="faq-answer">沒問題！請在預約與入住時告訴我們毛孩的個性、飲食習慣與用藥方式，保母會依照您的指示一對一照顧，並每日透過 LINE 回報吃飯與精神狀況。</div>
+        </details>
+        <details class="faq-item">
+          <summary>安親日托跟一般住宿的接送時間是什麼時候？</summary>
+          <div class="faq-answer">營業時間為週二至週日 10:00–19:00（週一公休）。安親日托可於營業時段內彈性接送；住宿建議於 18:00 前辦理入住，讓毛孩有充足時間熟悉環境。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. 線上預約與一鍵加 LINE -->
+    <section id="booking">
+      <div class="section-header">
+        <h2 class="section-title">線上預約與諮詢</h2>
+      </div>
+      <div class="booking-card">
+        <div class="booking-actions">
+          <div>
+            <strong style="font-size: 1.05rem;">想直接詢問空房或美容時段？</strong>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">點選右側按鈕加入官方 LINE（@maoxiaohai），或填寫下方表單預約。</p>
+          </div>
+          <a href="https://line.me/R/ti/p/@maoxiaohai" target="_blank" rel="noopener noreferrer" class="btn-line">💬 一鍵加 LINE 預約</a>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ownerName">飼主稱呼</label>
+              <input type="text" id="ownerName" placeholder="例如：林小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="ownerPhone">聯絡電話</label>
+              <input type="tel" id="ownerPhone" placeholder="例如：0912-345-678" required>
+            </div>
+            <div class="form-group">
+              <label for="petInfo">毛孩名字與品種</label>
+              <input type="text" id="petInfo" placeholder="例如：豆豆 / 柴犬" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceType">預約項目</label>
+              <select id="serviceType" required>
+                <option value="安親日托">安親日托</option>
+                <option value="一般住宿">一般住宿</option>
+                <option value="洗澡美容">洗澡美容</option>
+                <option value="住宿＋洗澡美容">住宿＋洗澡美容</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="checkinDate">預計入住 / 服務日期</label>
+              <input type="date" id="checkinDate" required>
+            </div>
+            <div class="form-group">
+              <label for="petNote">備註（選填）</label>
+              <input type="text" id="petNote" placeholder="例如：比較膽小、需餵藥">
+            </div>
+          </div>
+          <button type="submit" class="btn-submit">送出預約需求</button>
+          <div id="bookingSuccess" class="booking-success">
+            ✅ 已收到您的預約需求！我們會盡快透過電話或 LINE 與您確認時段。
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>© 快樂毛孩安親家 寵物旅館 · 讓毛孩天天都快樂</p>
   </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('bookingSuccess').style.display = 'block';
+      this.reset();
+    });
+  </script>
 
 </body>
 </html>
