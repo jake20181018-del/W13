@@ -308,11 +308,34 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 0;
+      overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(235, 79, 137, 0.14);
+    }
+
+    .review-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
       gap: 12px;
     }
 
@@ -601,25 +624,34 @@
       </div>
       <div class="reviews-grid">
         <article class="review-card">
-          <div>
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">「第一次送柴柴來住宿原本很緊張，結果每天都會收到保母傳來的散步跟吃飯照片，回家毛還香香的，超放心！」</p>
+          <img class="review-photo" src="review-shiba.png" alt="豆豆（柴犬）住宿照片" loading="lazy">
+          <div class="review-body">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">「第一次送柴柴來住宿原本很緊張，結果每天都會收到保母傳來的散步跟吃飯照片，回家毛還香香的，超放心！」</p>
+            </div>
+            <div class="review-author">🐶 豆豆媽（柴犬 · 3 晚住宿）</div>
           </div>
-          <div class="review-author">🐶 豆豆媽（柴犬 · 3 晚住宿）</div>
         </article>
         <article class="review-card">
-          <div>
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">「貓咪房間很安靜不會跟狗狗混在一起，環境乾淨沒有異味，老闆娘對膽小貓超有耐心，下次出國一定再來。」</p>
+          <img class="review-photo" src="review-cat.png" alt="咪醬（美短）住宿照片" loading="lazy">
+          <div class="review-body">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">「貓咪房間很安靜不會跟狗狗混在一起，環境乾淨沒有異味，老闆娘對膽小貓超有耐心，下次出國一定再來。」</p>
+            </div>
+            <div class="review-author">🐱 咪醬拔（美短 · 5 晚住宿）</div>
           </div>
-          <div class="review-author">🐱 咪醬拔（美短 · 5 晚住宿）</div>
         </article>
         <article class="review-card">
-          <div>
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">「平常上班偶爾會帶貴賓來安親順便洗澡，接回來的時候精神很好、毛修得圓滾滾的，價格也很透明。」</p>
+          <img class="review-photo" src="review-poodle.png" alt="球球（紅貴賓）美容照片" loading="lazy">
+          <div class="review-body">
+            <div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">「平常上班偶爾會帶貴賓來安親順便洗澡，接回來的時候精神很好、毛修得圓滾滾的，價格也很透明。」</p>
+            </div>
+            <div class="review-author">🐩 球球媽（紅貴賓 · 安親＋美容）</div>
           </div>
-          <div class="review-author">🐩 球球媽（紅貴賓 · 安親＋美容）</div>
         </article>
       </div>
     </section>
