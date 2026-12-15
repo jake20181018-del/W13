@@ -488,6 +488,42 @@
       margin-bottom: 48px;
     }
 
+    .booking-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #fff5f9 0%, #fffaf5 100%);
+      border: 1px solid #ffd6e7;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+
+    .booking-banner svg {
+      width: 96px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    .booking-banner-text h3 {
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .booking-banner-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .booking-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
     .booking-actions {
       display: flex;
       flex-wrap: wrap;
@@ -784,6 +820,27 @@
         <h2 class="section-title">線上預約與諮詢</h2>
       </div>
       <div class="booking-card">
+        <div class="booking-banner">
+          <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="14" width="72" height="68" rx="14" fill="#FFFFFF" stroke="#F7A8C8" stroke-width="2.5"/>
+            <path d="M10 30C10 21.1634 17.1634 14 26 14H66C74.8366 14 82 21.1634 82 30V34H10V30Z" fill="#FFE0EC"/>
+            <circle cx="28" cy="24" r="3" fill="#E84393"/>
+            <circle cx="64" cy="24" r="3" fill="#E84393"/>
+            <rect x="24" y="46" width="16" height="10" rx="3" fill="#FFF0F6" stroke="#F7A8C8" stroke-width="1.5"/>
+            <rect x="48" y="46" width="16" height="10" rx="3" fill="#FFF0F6" stroke="#F7A8C8" stroke-width="1.5"/>
+            <rect x="24" y="62" width="40" height="8" rx="4" fill="#FFE6F0"/>
+            <!-- 可愛貓咪探頭 -->
+            <circle cx="92" cy="58" r="20" fill="#FFFDF9" stroke="#D982A8" stroke-width="2.5"/>
+            <path d="M77 45L81 30L91 40H93L103 30L107 45" fill="#FFFDF9" stroke="#D982A8" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="85" cy="57" r="2.5" fill="#4A353B"/>
+            <circle cx="99" cy="57" r="2.5" fill="#4A353B"/>
+            <path d="M90 63L92 65L94 63" stroke="#E84393" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="booking-banner-text">
+            <h3>📅 預約毛孩專屬假期與美容時段</h3>
+            <p>填寫下方預約資訊或直接加入官方 LINE，我們將盡快為您確認空房與照護細節。</p>
+          </div>
+        </div>
         <div class="booking-actions">
           <div>
             <strong style="font-size: 1.05rem;">想直接詢問空房或美容時段？</strong>
