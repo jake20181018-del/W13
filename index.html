@@ -359,11 +359,54 @@
     }
 
     /* 常見問題 FAQ */
+    .faq-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .faq-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faq-visual {
+      background: linear-gradient(145deg, #fff5f9 0%, #fff0f6 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-visual svg {
+      width: 100%;
+      max-width: 190px;
+      height: auto;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .faq-visual-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-visual-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     .faq-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 48px;
     }
 
     .faq-item {
@@ -372,6 +415,12 @@
       border-radius: 16px;
       box-shadow: 0 4px 12px rgba(232, 67, 147, 0.06);
       overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(232, 67, 147, 0.1);
     }
 
     .faq-item summary {
@@ -383,7 +432,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       transition: background-color 0.2s;
+    }
+
+    .faq-q-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-q-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #fff0f6;
+      border: 1px solid #ffd6e7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .faq-item summary:hover {
@@ -661,23 +730,51 @@
       <div class="section-header">
         <h2 class="section-title">常見問題（FAQ）</h2>
       </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>毛孩入住前需要打疫苗或驅蟲嗎？</summary>
-          <div class="faq-answer">為了保護所有毛孩的健康，入住前需完成年度預防針施打（狗：十合一或八合一＋狂犬病；貓：三合一）及體內外驅蟲，報到時請攜帶疫苗手冊或拍照確認。</div>
-        </details>
-        <details class="faq-item">
-          <summary>住宿需要自己帶飼料或用品嗎？</summary>
-          <div class="faq-answer">建議攜帶毛孩平時習慣吃的飼料（避免換食腸胃不適），以及帶有熟悉氣味的小毯子或玩具，能幫助毛孩更快適應環境。碗盤、睡墊與尿布墊我們都會提供。</div>
-        </details>
-        <details class="faq-item">
-          <summary>如果毛孩比較挑食、膽小或需要餵藥怎麼辦？</summary>
-          <div class="faq-answer">沒問題！請在預約與入住時告訴我們毛孩的個性、飲食習慣與用藥方式，保母會依照您的指示一對一照顧，並每日透過 LINE 回報吃飯與精神狀況。</div>
-        </details>
-        <details class="faq-item">
-          <summary>安親日托跟一般住宿的接送時間是什麼時候？</summary>
-          <div class="faq-answer">營業時間為週二至週日 10:00–19:00（週一公休）。安親日托可於營業時段內彈性接送；住宿建議於 18:00 前辦理入住，讓毛孩有充足時間熟悉環境。</div>
-        </details>
+      <div class="faq-wrapper">
+        <aside class="faq-visual">
+          <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="110" cy="95" r="74" fill="#FFE6F0"/>
+            <!-- 問號氣泡 -->
+            <rect x="78" y="14" width="64" height="36" rx="18" fill="#FFFFFF" stroke="#F7A8C8" stroke-width="2.5"/>
+            <path d="M104 50L110 60L116 50" fill="#FFFFFF" stroke="#F7A8C8" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="110" y="39" text-anchor="middle" fill="#E84393" font-size="22" font-weight="bold">?</text>
+            <!-- 可愛貓咪 -->
+            <path d="M56 86L64 62L80 78H98L114 62L122 86C124 104 112 124 89 124C66 124 54 104 56 86Z" fill="#FFFDF9" stroke="#D982A8" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="77" cy="94" r="3.5" fill="#4A353B"/>
+            <circle cx="101" cy="94" r="3.5" fill="#4A353B"/>
+            <path d="M86 101L89 104L92 101" stroke="#E84393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 可愛狗狗 -->
+            <ellipse cx="146" cy="102" rx="28" ry="25" fill="#FCE3C8" stroke="#C98A5B" stroke-width="2.5"/>
+            <ellipse cx="120" cy="98" rx="9" ry="18" transform="rotate(14 120 98)" fill="#E3A87C" stroke="#C98A5B" stroke-width="2.5"/>
+            <ellipse cx="172" cy="98" rx="9" ry="18" transform="rotate(-14 172 98)" fill="#E3A87C" stroke="#C98A5B" stroke-width="2.5"/>
+            <circle cx="137" cy="97" r="3.5" fill="#4A353B"/>
+            <circle cx="155" cy="97" r="3.5" fill="#4A353B"/>
+            <ellipse cx="146" cy="105" rx="4" ry="3" fill="#4A353B"/>
+            <!-- 粉紅愛心 -->
+            <path d="M110 144C110 144 98 136 98 129C98 125 101 122 105 122C107.5 122 109.2 123.3 110 125C110.8 123.3 112.5 122 115 122C119 122 122 125 122 129C122 136 110 144 110 144Z" fill="#FF6B9E"/>
+          </svg>
+          <div class="faq-visual-title">毛孩入住小幫手</div>
+          <p class="faq-visual-desc">整理了爸媽最常問的入住準備、飲食照護與接送時間，讓寶貝安心住好覺！</p>
+        </aside>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span class="faq-q-title"><span class="faq-q-icon">💉</span>毛孩入住前需要打疫苗或驅蟲嗎？</span></summary>
+            <div class="faq-answer">為了保護所有毛孩的健康，入住前需完成年度預防針施打（狗：十合一或八合一＋狂犬病；貓：三合一）及體內外驅蟲，報到時請攜帶疫苗手冊或拍照確認。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q-title"><span class="faq-q-icon">🎒</span>住宿需要自己帶飼料或用品嗎？</span></summary>
+            <div class="faq-answer">建議攜帶毛孩平時習慣吃的飼料（避免換食腸胃不適），以及帶有熟悉氣味的小毯子或玩具，能幫助毛孩更快適應環境。碗盤、睡墊與尿布墊我們都會提供。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q-title"><span class="faq-q-icon">💊</span>如果毛孩比較挑食、膽小或需要餵藥怎麼辦？</span></summary>
+            <div class="faq-answer">沒問題！請在預約與入住時告訴我們毛孩的個性、飲食習慣與用藥方式，保母會依照您的指示一對一照顧，並每日透過 LINE 回報吃飯與精神狀況。</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q-title"><span class="faq-q-icon">⏰</span>安親日托跟一般住宿的接送時間是什麼時候？</span></summary>
+            <div class="faq-answer">營業時間為週二至週日 10:00–19:00（週一公休）。安親日托可於營業時段內彈性接送；住宿建議於 18:00 前辦理入住，讓毛孩有充足時間熟悉環境。</div>
+          </details>
+        </div>
       </div>
     </section>
 
